@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a0c" />
+    <title>Atmos — Weather, considered</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav><a class="brand" href="/" aria-label="Atmos home"><span class="brand-mark">☁</span><span>atmos<small>THE DAY, CLARIFIED.</small></span></a><p>Real-time weather<br />for a better day</p></nav>
+      <header>
+        <p class="eyebrow">WEATHER, CONSIDERED</p>
+        <h1>Check the weather.<br /><span>Plan a better day.</span></h1>
+        <form id="search-form" class="search" novalidate><label class="sr-only" for="city-input">City</label><span aria-hidden="true">⌕</span><input id="city-input" name="city" placeholder="Enter a city (e.g. New Delhi)" autocomplete="off" /><button id="search-button" type="submit" aria-label="Search weather">→</button></form>
+        <div id="chips" class="chips" aria-label="Popular cities"></div>
+      </header>
+      <p id="status" class="status" aria-live="polite"></p>
+      <section id="weather-card" class="weather-card" aria-live="polite"><div class="empty-state">Search a city to see its weather.</div></section>
+      <section id="metrics" class="metrics" aria-label="Weather details"></section>
+      <section class="inspector" aria-labelledby="inspector-title">
+        <div class="inspector-head"><div><h2 id="inspector-title">API response</h2><p>View the weather data returned by WeatherAPI</p></div><div class="actions"><div class="tabs" role="tablist"><button class="tab active" role="tab" aria-selected="true" data-tab="raw">Raw JSON</button><button class="tab" role="tab" aria-selected="false" data-tab="formatted">Formatted JSON</button></div><button id="copy-button" class="copy" type="button">▣ Copy JSON</button></div></div>
+        <pre id="json-output" class="json-output" aria-live="polite">// Results will appear here after a successful search.</pre>
+      </section>
+    </main>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
