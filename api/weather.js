@@ -13,7 +13,7 @@ function allowed(request) {
   return true;
 }
 
-export default async function handler(request, response) {
+async function handler(request, response) {
   if (request.method !== 'GET') {
     response.setHeader('Allow', 'GET');
     return response.status(405).json({ error: { message: 'Method not allowed.' } });
@@ -43,3 +43,5 @@ export default async function handler(request, response) {
     clearTimeout(timer);
   }
 }
+
+module.exports = handler;
