@@ -1,0 +1,1 @@
+.loader{width:15px;height:15px;border:2px solid rgba(20,22,24,.25);border-top-color:#1a1c1e;border-radius:50%;animation:spin .7s linear infinite}.quiet-button:disabled{opacity:.5;cursor:wait}.quiet-button.is-loading svg{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}

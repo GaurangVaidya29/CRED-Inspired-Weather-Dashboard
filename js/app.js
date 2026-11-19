@@ -3,15 +3,21 @@ import { getMood } from './mood.js';
 const cities = ['New Delhi', 'Mumbai', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Patna', 'Jaipur', 'London', 'Mangalore', 'Ramanathapuram'];
 const form = document.querySelector('#search-form'); const input = document.querySelector('#city-input'); const chips = document.querySelector('#chips');
 const card = document.querySelector('#weather-card'); const metrics = document.querySelector('#metrics'); const status = document.querySelector('#status');
-const output = document.querySelector('#json-output'); const copy = document.querySelector('#copy-button');
+const output = document.querySelector('#json-output'); const copy = document.querySelector('#copy-button'); const themeToggle = document.querySelector('#theme-toggle'); const refreshButton = document.querySelector('#refresh-button');
 let controller; let selected = ''; let rawText = ''; let latestData = null; let activeTab = 'raw';
+const searchArrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+
+function setTheme(theme) { document.documentElement.dataset.theme = theme; document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f6f7f8' : '#080a0c'; themeToggle.setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`); localStorage.setItem('atmos-theme', theme); }
+setTheme(localStorage.getItem('atmos-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+themeToggle.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
 
 cities.forEach((city) => { const button = document.createElement('button'); button.className = 'chip'; button.textContent = city; button.type = 'button'; button.addEventListener('click', () => search(city)); chips.append(button); });
 form.addEventListener('submit', (event) => { event.preventDefault(); search(input.value); });
 document.querySelectorAll('.tab').forEach((button) => button.addEventListener('click', () => { activeTab = button.dataset.tab; document.querySelectorAll('.tab').forEach((tab) => { const selectedTab = tab === button; tab.classList.toggle('active', selectedTab); tab.setAttribute('aria-selected', selectedTab); }); renderJSON(); }));
 copy.addEventListener('click', async () => { if (!rawText) return; try { await navigator.clipboard.writeText(activeTab === 'formatted' && latestData ? JSON.stringify(latestData, null, 2) : rawText); copy.textContent = '✓ Copied'; setTimeout(() => copy.textContent = '▣ Copy JSON', 1400); } catch { status.textContent = 'Could not copy JSON. Please select it manually.'; } });
+refreshButton.addEventListener('click', () => search(selected || input.value || 'New Delhi'));
 
-function setLoading(isLoading) { document.querySelector('#search-button').disabled = isLoading; document.querySelector('#search-button').textContent = isLoading ? '…' : '→'; }
+function setLoading(isLoading) { const button = document.querySelector('#search-button'); button.disabled = isLoading; button.innerHTML = isLoading ? '<span class="loader" aria-label="Searching"></span>' : searchArrow; refreshButton.disabled = isLoading; refreshButton.classList.toggle('is-loading', isLoading); }
 function updateChips() { document.querySelectorAll('.chip').forEach((button) => button.classList.toggle('selected', button.textContent.toLowerCase() === selected.toLowerCase())); }
 function renderJSON() { if (!rawText) return; output.innerHTML = activeTab === 'formatted' && latestData ? highlight(JSON.stringify(latestData, null, 2)) : highlight(rawText); }
 function highlight(value) { const safe = value.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return safe.replace(/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"\s*:)|("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")|(\b(?:true|false|null)\b)|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g, (_, key, string, boolean, number) => `<span class="${key ? 'key' : string ? 'string' : boolean ? 'boolean' : 'number'}">${key || string || boolean || number}</span>`); }
