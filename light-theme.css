@@ -1,0 +1,52 @@
+/* All rules are scoped to light mode so the existing dark theme stays unchanged. */
+html[data-theme="light"] {
+  --page-bg: #f2f6fa;
+  --card-bg: #fff;
+  --control-bg: #fff;
+  --soft-text: #587585;
+  --text: #1c3041;
+  --line: #dce8ee;
+  --shadow: 0 12px 32px rgba(49, 95, 117, .07);
+}
+html[data-theme="light"] body { background: #f2f6fa; }
+html[data-theme="light"] .brand { color: #173c54; }
+html[data-theme="light"] .brand-mark { background: #d8edf6; border-radius: 14px; }
+html[data-theme="light"] .brand-mark svg { stroke: #23759b; width: 30px; height: 30px; }
+html[data-theme="light"] .brand small { color: #607f90; }
+html[data-theme="light"] h1 { color: #16384c; }
+html[data-theme="light"] h1 span { color: #63879a; }
+html[data-theme="light"] .eyebrow { display: block; color: #527b90; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; margin: 0 0 16px; }
+html[data-theme="light"] .search { border-color: #d9e6ed; border-radius: 16px; box-shadow: 0 8px 24px rgba(40, 93, 116, .07); }
+html[data-theme="light"] .search-icon { color: #557c90; }
+html[data-theme="light"] input { color: #1c3041; }
+html[data-theme="light"] input::placeholder { color: #687f8e; }
+html[data-theme="light"] .search #search-button { background: #1c607e; color: #fff; }
+html[data-theme="light"] .chip { background: #fff; color: #456a7d; border-color: #d8e6ed; }
+html[data-theme="light"] .chip:hover, html[data-theme="light"] .chip.selected { background: #1b5b78; color: #fff; border-color: #1b5b78; }
+html[data-theme="light"] .section-label, html[data-theme="light"] .quiet-button { color: #527b90; }
+html[data-theme="light"] .weather-card { background: linear-gradient(115deg, #fff 5%, #f6fbfd 60%, #e9f5f6); border-color: #d6e9ef; border-radius: 22px; }
+html[data-theme="light"] .place, html[data-theme="light"] .mood { border-color: #dcebef; }
+html[data-theme="light"] .place h2, html[data-theme="light"] .temperature strong, html[data-theme="light"] .temperature h3, html[data-theme="light"] .mood h2 { color: #173b50; }
+html[data-theme="light"] .mood small { color: #587b8c; }
+html[data-theme="light"] .mood p { color: #4c6c7b; }
+html[data-theme="light"] .mood h2 span { background: #c8f0df; color: #20694f; border-radius: 13px; }
+html[data-theme="light"] .metric, html[data-theme="light"] .inspector { border-color: #dce8ee; border-radius: 16px; }
+html[data-theme="light"] .metric-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; padding: 7px; }
+html[data-theme="light"] .metric:nth-child(1) .metric-icon { background: #fff1e9; color: #ba4d29; }
+html[data-theme="light"] .metric:nth-child(2) .metric-icon { background: #e8f5fc; color: #20759e; }
+html[data-theme="light"] .metric:nth-child(3) .metric-icon { background: #e7f7f2; color: #19765f; }
+html[data-theme="light"] .metric:nth-child(4) .metric-icon { background: #f1edfc; color: #7750b0; }
+html[data-theme="light"] .metric:nth-child(5) .metric-icon { background: #fff6dc; color: #946500; }
+html[data-theme="light"] .metric:nth-child(6) .metric-icon { background: #eaf0ff; color: #4267b6; }
+html[data-theme="light"] .metric strong, html[data-theme="light"] .inspector h2 { color: #214256; }
+html[data-theme="light"] .tabs { background: #f0f6f8; }
+html[data-theme="light"] .tab { background: transparent; color: #456a7d; }
+html[data-theme="light"] .tab.active { background: #dbeef4; color: #174e68; }
+html[data-theme="light"] .copy { background: #f0f6f8; color: #315d73; }
+html[data-theme="light"] .json-output { background: #f5f9fb; border-color: #e1edf1; color: #334f5e; }
+html[data-theme="light"] .key { color: #a33670; }
+html[data-theme="light"] .string { color: #176f50; }
+html[data-theme="light"] .number { color: #205caa; }
+html[data-theme="light"] .boolean { color: #6e46a8; }
+html[data-theme="light"] .status { color: #92550a; }
+html[data-theme="light"] button:focus-visible, html[data-theme="light"] input:focus-visible { outline-color: #1b5b78; }
